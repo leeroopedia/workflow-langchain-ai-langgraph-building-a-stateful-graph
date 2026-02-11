@@ -1,0 +1,31 @@
+# Default configuration for the stateful graph examples.
+#
+# Override any value via CLI flags or environment variables.
+
+# Which example graph to run: counter | pipeline | router | chat
+graph_type: counter
+
+# Counter graph settings
+counter:
+  initial_value: 0
+
+# Pipeline graph settings
+pipeline:
+  data:
+    name: "  Example Item  "
+    value: "42"
+
+# Router graph settings
+router:
+  input_text: "How does LangGraph work?"
+
+# Chat graph settings (requires OPENAI_API_KEY)
+chat:
+  model: "gpt-4o-mini"
+  message: "What is LangGraph?"
+  user_name: "User"
+
+# Execution settings
+execution:
+  stream: false         # Use stream() instead of invoke()
+  stream_mode: "values" # values | updates | debug
